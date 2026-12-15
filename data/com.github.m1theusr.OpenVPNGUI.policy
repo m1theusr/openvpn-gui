@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE policyconfig PUBLIC
+ "-//freedesktop//DTD PolicyKit Policy Configuration 1.0//EN"
+ "http://www.freedesktop.org/standards/PolicyKit/1/policyconfig.dtd">
+<!--
+  Lets OpenVPN GUI start OpenVPN through pkexec. Administrator authentication
+  is still required, but it is remembered for a few minutes for this app
+  only (auth_admin_keep is bound to the calling process), so reconnecting or
+  switching profiles doesn't ask for the password every time.
+-->
+<policyconfig>
+  <vendor>OpenVPN GUI</vendor>
+  <vendor_url>https://github.com/m1theusr/openvpn-gui</vendor_url>
+  <icon_name>openvpn-gui</icon_name>
+
+  <action id="com.github.m1theusr.OpenVPNGUI.openvpn-sbin">
+    <description>Connect to a VPN</description>
+    <message>Authentication is required to start a VPN connection</message>
+    <defaults>
+      <allow_any>auth_admin</allow_any>
+      <allow_inactive>auth_admin</allow_inactive>
+      <allow_active>auth_admin_keep</allow_active>
+    </defaults>
+    <annotate key="org.freedesktop.policykit.exec.path">/usr/sbin/openvpn</annotate>
+  </action>
+
+  <action id="com.github.m1theusr.OpenVPNGUI.openvpn-bin">
+    <description>Connect to a VPN</description>
+    <message>Authentication is required to start a VPN connection</message>
+    <defaults>
+      <allow_any>auth_admin</allow_any>
+      <allow_inactive>auth_admin</allow_inactive>
+      <allow_active>auth_admin_keep</allow_active>
+    </defaults>
+    <annotate key="org.freedesktop.policykit.exec.path">/usr/bin/openvpn</annotate>
+  </action>
+</policyconfig>
