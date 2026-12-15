@@ -1,10 +1,13 @@
 [Desktop Entry]
 Name=OpenVPN GUI
+GenericName=VPN Client
 Comment=Cliente OpenVPN gráfico para GNOME
-Exec=openvpn-gui
+Exec=openvpn-gui %F
 Icon=openvpn-gui
 Terminal=false
 Type=Application
-Categories=Network;VPN;GTK;
-Keywords=vpn;openvpn;network;rede;
+Categories=Network;GTK;
+Keywords=vpn;openvpn;network;rede;ovpn;
+MimeType=application/x-openvpn-profile;
 StartupNotify=true
+DBusActivatable=false
